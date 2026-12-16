@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pac-Man 5 Niveles — Juego Nativo para macOS</title>
+  <meta name="description" content="Descarga gratis Pac-Man 5 Niveles para macOS. Juego arcade nativo en Swift a 60 FPS, bilingüe (Español / English), con 5 laberintos únicos y 4 fantasmas con IA." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <style>
+    :root {
+      --bg: #070814;
+      --bg-card: #10132a;
+      --border: rgba(99, 132, 255, 0.22);
+      --text: #eef1ff;
+      --muted: #9aa4cc;
+      --yellow: #ffd91a;
+      --blue: #2259f2;
+      --emerald: #1ab87a;
+      --purple: #a638eb;
+      --amber: #eb941f;
+      --crimson: #e62e47;
+      --paypal: #0070ba;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #141a42 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 8, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 0 14px rgba(255, 217, 26, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #090b18;
+      box-shadow: 0 8px 28px rgba(255, 217, 26, 0.32);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 34px rgba(255, 217, 26, 0.48);
+    }
+
+    .btn-paypal {
+      background: var(--paypal);
+      color: #fff;
+      border-color: rgba(115, 200, 255, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 112, 186, 0.3);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 9px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 16px 48px rgba(34, 89, 242, 0.45), 0 0 0 2px rgba(255, 217, 26, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 89, 242, 0.18);
+      border: 1px solid rgba(99, 132, 255, 0.4);
+      color: #93b4ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #fff 20%, var(--yellow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .meta-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    /* Screenshots */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 217, 26, 0.55);
+    }
+
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-caption {
+      padding: 16px 18px;
+    }
+
+    .shot-caption h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .shot-caption p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Levels */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+    }
+
+    .level-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent, var(--blue));
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .level-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent, var(--blue));
+      margin-bottom: 6px;
+    }
+
+    .level-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .level-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Support / Donate Banner */
+    .donate-banner {
+      background: linear-gradient(135deg, rgba(0, 112, 186, 0.24), rgba(16, 19, 42, 0.95));
+      border: 1px solid rgba(115, 200, 255, 0.35);
+      border-radius: 22px;
+      padding: 44px 28px;
+      text-align: center;
+    }
+
+    .donate-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .donate-banner p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="images/icon.png" alt="Pac-Man Icon" />
+        <span>PAC-MAN 5 NIVELES</span>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-outline btn-sm" onclick="toggleLang()">🌐 English</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-5Niveles.dmg" data-i18n="navDownload">Descargar .dmg</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="images/icon.png" alt="Pac-Man macOS App Icon" />
+        <div><span class="badge" data-i18n="heroBadge">Nativo para macOS • Gratis • 60 FPS</span></div>
+        <h1 data-i18n="heroTitle">El clásico arcade, reinventado en 5 niveles para tu Mac</h1>
+        <p data-i18n="heroDesc">
+          Recorre 5 laberintos neón únicos, esquiva a 4 fantasmas con inteligencia artificial clásica y caza combos épicos con las pastillas de poder. Sin dependencias, 100% nativo en Swift y bilingüe (Español / English).
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-5Niveles.dmg" data-i18n="ctaDownload">⬇ Descargar para macOS (.dmg)</a>
+          <a class="btn btn-paypal" href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&currency_code=USD" target="_blank" rel="noopener" data-i18n="ctaDonate">♥ Donar con PayPal</a>
+          <a class="btn btn-outline" href="https://github.com/ormayjcapote/pacman-macos" target="_blank" rel="noopener" data-i18n="ctaGithub">Ver en GitHub</a>
+        </div>
+        <div class="meta-note" data-i18n="heroMeta">v1.0.0 • Instalador PacMan-5Niveles.dmg • Arrastra a Aplicaciones y juega</div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section id="screenshots">
+      <div class="container">
+        <h2 class="section-title" data-i18n="shotsTitle">Pantallazos del Juego</h2>
+        <p class="section-sub" data-i18n="shotsSub">Gráficos neón nítidos, animaciones fluidas a 60 FPS y dificultad progresiva en cada laberinto.</p>
+        <div class="screenshots-grid">
+          <div class="shot-card">
+            <img src="images/screenshot-level1.jpg" alt="Nivel 1 Clásico" />
+            <div class="shot-caption">
+              <h3 data-i18n="shot1Title">Nivel 1 — Clásico Azul Neón</h3>
+              <p data-i18n="shot1Desc">El laberinto arcade clásico para calentar motores mientras los 4 fantasmas salen a patrullar.</p>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="images/screenshot-level3.jpg" alt="Nivel 3 Laberinto" />
+            <div class="shot-caption">
+              <h3 data-i18n="shot2Title">Nivel 3 — Caza de Fantasmas</h3>
+              <p data-i18n="shot2Desc">Activa las pastillas de poder y encadena combos de 200, 400, 800 y hasta 1600 puntos.</p>
+            </div>
+          </div>
+          <div class="shot-card">
+            <img src="images/screenshot-level5.jpg" alt="Nivel 5 Ciudadela" />
+            <div class="shot-caption">
+              <h3 data-i18n="shot3Title">Nivel 5 — La Ciudadela Final</h3>
+              <p data-i18n="shot3Desc">Máxima velocidad, pasillos intensos y el desafío definitivo para alcanzar la victoria.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 LEVELS -->
+    <section id="levels">
+      <div class="container">
+        <h2 class="section-title" data-i18n="levelsTitle">5 Niveles con Identidad Propia</h2>
+        <p class="section-sub" data-i18n="levelsSub">Cada nivel cambia el diseño del laberinto, la paleta de color, la fruta de bonificación y la velocidad de los fantasmas.</p>
+        <div class="levels-grid">
+          <div class="level-card" style="--accent: var(--blue);">
+            <div class="level-num" data-i18n="lvl1Num">Nivel 1</div>
+            <h3 data-i18n="lvl1Name">Clásico</h3>
+            <p data-i18n="lvl1Desc">Laberinto azul neón • Fruta: Cereza (+100 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: var(--emerald);">
+            <div class="level-num" data-i18n="lvl2Num">Nivel 2</div>
+            <h3 data-i18n="lvl2Name">Corredores</h3>
+            <p data-i18n="lvl2Desc">Pasillos esmeralda • Fruta: Fresa (+300 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: var(--purple);">
+            <div class="level-num" data-i18n="lvl3Num">Nivel 3</div>
+            <h3 data-i18n="lvl3Name">Laberinto</h3>
+            <p data-i18n="lvl3Desc">Neón púrpura • Fruta: Naranja (+500 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: var(--amber);">
+            <div class="level-num" data-i18n="lvl4Num">Nivel 4</div>
+            <h3 data-i18n="lvl4Name">Fortaleza</h3>
+            <p data-i18n="lvl4Desc">Muros ámbar • Fruta: Manzana (+700 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: var(--crimson);">
+            <div class="level-num" data-i18n="lvl5Num">Nivel 5</div>
+            <h3 data-i18n="lvl5Name">Ciudadela</h3>
+            <p data-i18n="lvl5Desc">Desafío carmesí • Fruta: Melón (+1000 pts)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title" data-i18n="featTitle">Diseñado para Mac</h2>
+        <p class="section-sub" data-i18n="featSub">Ligero, instantáneo y fiel al espíritu arcade original.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡️</div>
+            <h3 data-i18n="f1Title">100% Nativo en Swift</h3>
+            <p data-i18n="f1Desc">Compilado con AppKit y CoreGraphics para macOS. Abre al instante y corre a 60 FPS sin instalar nada extra.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👻</div>
+            <h3 data-i18n="f2Title">4 Fantasmas con IA</h3>
+            <p data-i18n="f2Desc">Blinky, Pinky, Inky y Clyde alternan entre persecución, dispersión y huida con comportamientos únicos.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3 data-i18n="f3Title">Español e Inglés</h3>
+            <p data-i18n="f3Desc">Cambia de idioma en cualquier momento desde el menú (Cmd+L) o directamente en la pantalla del juego.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3 data-i18n="f4Title">Récord Persistente</h3>
+            <p data-i18n="f4Desc">Tu puntuación más alta se guarda automáticamente en macOS para que siempre tengas un nuevo reto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATE -->
+    <section id="support">
+      <div class="container">
+        <div class="donate-banner">
+          <h2 data-i18n="donTitle">¿Te gustó el juego? Apoya al creador ♥</h2>
+          <p data-i18n="donDesc">
+            Pac-Man 5 Niveles es completamente gratis y de código abierto. Si quieres apoyar futuras actualizaciones y nuevos juegos para macOS, puedes hacer una donación voluntaria por PayPal a <strong>ormayjcapote@gmail.com</strong>.
+          </p>
+          <a class="btn btn-paypal" href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&currency_code=USD" target="_blank" rel="noopener" data-i18n="donBtn">♥ Donar vía PayPal (ormayjcapote@gmail.com)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footerText">© 2026 Pac-Man 5 Niveles para macOS • Creado por ormayjcapote • Código abierto en GitHub</p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      es: {
+        navDownload: "Descargar .dmg",
+        heroBadge: "Nativo para macOS • Gratis • 60 FPS",
+        heroTitle: "El clásico arcade, reinventado en 5 niveles para tu Mac",
+        heroDesc: "Recorre 5 laberintos neón únicos, esquiva a 4 fantasmas con inteligencia artificial clásica y caza combos épicos con las pastillas de poder. Sin dependencias, 100% nativo en Swift y bilingüe (Español / English).",
+        ctaDownload: "⬇ Descargar para macOS (.dmg)",
+        ctaDonate: "♥ Donar con PayPal",
+        ctaGithub: "Ver en GitHub",
+        heroMeta: "v1.0.0 • Instalador PacMan-5Niveles.dmg • Arrastra a Aplicaciones y juega",
+        shotsTitle: "Pantallazos del Juego",
+        shotsSub: "Gráficos neón nítidos, animaciones fluidas a 60 FPS y dificultad progresiva en cada laberinto.",
+        shot1Title: "Nivel 1 — Clásico Azul Neón",
+        shot1Desc: "El laberinto arcade clásico para calentar motores mientras los 4 fantasmas salen a patrullar.",
+        shot2Title: "Nivel 3 — Caza de Fantasmas",
+        shot2Desc: "Activa las pastillas de poder y encadena combos de 200, 400, 800 y hasta 1600 puntos.",
+        shot3Title: "Nivel 5 — La Ciudadela Final",
+        shot3Desc: "Máxima velocidad, pasillos intensos y el desafío definitivo para alcanzar la victoria.",
+        levelsTitle: "5 Niveles con Identidad Propia",
+        levelsSub: "Cada nivel cambia el diseño del laberinto, la paleta de color, la fruta de bonificación y la velocidad de los fantasmas.",
+        lvl1Num: "Nivel 1", lvl1Name: "Clásico", lvl1Desc: "Laberinto azul neón • Fruta: Cereza (+100 pts)",
+        lvl2Num: "Nivel 2", lvl2Name: "Corredores", lvl2Desc: "Pasillos esmeralda • Fruta: Fresa (+300 pts)",
+        lvl3Num: "Nivel 3", lvl3Name: "Laberinto", lvl3Desc: "Neón púrpura • Fruta: Naranja (+500 pts)",
+        lvl4Num: "Nivel 4", lvl4Name: "Fortaleza", lvl4Desc: "Muros ámbar • Fruta: Manzana (+700 pts)",
+        lvl5Num: "Nivel 5", lvl5Name: "Ciudadela", lvl5Desc: "Desafío carmesí • Fruta: Melón (+1000 pts)",
+        featTitle: "Diseñado para Mac",
+        featSub: "Ligero, instantáneo y fiel al espíritu arcade original.",
+        f1Title: "100% Nativo en Swift",
+        f1Desc: "Compilado con AppKit y CoreGraphics para macOS. Abre al instante y corre a 60 FPS sin instalar nada extra.",
+        f2Title: "4 Fantasmas con IA",
+        f2Desc: "Blinky, Pinky, Inky y Clyde alternan entre persecución, dispersión y huida con comportamientos únicos.",
+        f3Title: "Español e Inglés",
+        f3Desc: "Cambia de idioma en cualquier momento desde el menú (Cmd+L) o directamente en la pantalla del juego.",
+        f4Title: "Récord Persistente",
+        f4Desc: "Tu puntuación más alta se guarda automáticamente en macOS para que siempre tengas un nuevo reto.",
+        donTitle: "¿Te gustó el juego? Apoya al creador ♥",
+        donDesc: "Pac-Man 5 Niveles es completamente gratis y de código abierto. Si quieres apoyar futuras actualizaciones y nuevos juegos para macOS, puedes hacer una donación voluntaria por PayPal a ormayjcapote@gmail.com.",
+        donBtn: "♥ Donar vía PayPal (ormayjcapote@gmail.com)",
+        footerText: "© 2026 Pac-Man 5 Niveles para macOS • Creado por ormayjcapote • Código abierto en GitHub",
+        langBtn: "🌐 English"
+      },
+      en: {
+        navDownload: "Download .dmg",
+        heroBadge: "Native for macOS • Free • 60 FPS",
+        heroTitle: "The arcade classic, reimagined across 5 levels for your Mac",
+        heroDesc: "Navigate 5 unique neon mazes, outsmart 4 ghosts with classic AI personalities, and chain epic power-pellet combos. Zero dependencies, 100% native Swift, and bilingual (English / Spanish).",
+        ctaDownload: "⬇ Download for macOS (.dmg)",
+        ctaDonate: "♥ Donate with PayPal",
+        ctaGithub: "View on GitHub",
+        heroMeta: "v1.0.0 • PacMan-5Niveles.dmg installer • Drag to Applications and play",
+        shotsTitle: "Game Screenshots",
+        shotsSub: "Crisp neon visuals, smooth 60 FPS gameplay, and escalating challenge in every maze.",
+        shot1Title: "Level 1 — Classic Neon Blue",
+        shot1Desc: "The classic arcade maze to warm up while all 4 ghosts patrol the corridors.",
+        shot2Title: "Level 3 — Ghost Hunt Action",
+        shot2Desc: "Grab power pellets and chain 200, 400, 800, and 1600-point ghost combos.",
+        shot3Title: "Level 5 — The Final Citadel",
+        shot3Desc: "Top speed, tight corridors, and the ultimate challenge to claim victory.",
+        levelsTitle: "5 Distinct Levels",
+        levelsSub: "Every level introduces a new maze layout, color palette, bonus fruit, and faster ghosts.",
+        lvl1Num: "Level 1", lvl1Name: "Classic", lvl1Desc: "Neon blue maze • Fruit: Cherry (+100 pts)",
+        lvl2Num: "Level 2", lvl2Name: "Corridors", lvl2Desc: "Emerald halls • Fruit: Strawberry (+300 pts)",
+        lvl3Num: "Level 3", lvl3Name: "Labyrinth", lvl3Desc: "Neon purple • Fruit: Orange (+500 pts)",
+        lvl4Num: "Level 4", lvl4Name: "Fortress", lvl4Desc: "Amber walls • Fruit: Apple (+700 pts)",
+        lvl5Num: "Level 5", lvl5Name: "Citadel", lvl5Desc: "Crimson finale • Fruit: Melon (+1000 pts)",
+        featTitle: "Built for Mac",
+        featSub: "Lightweight, instant launch, and true to the arcade spirit.",
+        f1Title: "100% Native Swift",
+        f1Desc: "Built with AppKit and CoreGraphics for macOS. Launches instantly and runs at a silky-smooth 60 FPS.",
+        f2Title: "4 AI Ghosts",
+        f2Desc: "Blinky, Pinky, Inky, and Clyde switch between chase, scatter, and frightened modes with unique targeting.",
+        f3Title: "English & Spanish",
+        f3Desc: "Switch languages anytime from the menu bar (Cmd+L) or right from the in-game overlay.",
+        f4Title: "Persistent High Score",
+        f4Desc: "Your best score is automatically saved on macOS so you always have a record to beat.",
+        donTitle: "Enjoying the game? Support the creator ♥",
+        donDesc: "Pac-Man 5 Levels is completely free and open source. If you'd like to support future updates and more macOS games, you can donate via PayPal to ormayjcapote@gmail.com.",
+        donBtn: "♥ Donate via PayPal (ormayjcapote@gmail.com)",
+        footerText: "© 2026 Pac-Man 5 Levels for macOS • Created by ormayjcapote • Open Source on GitHub",
+        langBtn: "🌐 Español"
+      }
+    };
+
+    let currentLang = (navigator.language || "es").startsWith("en") ? "en" : "es";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langToggle").textContent = dict.langBtn;
+    }
+
+    function toggleLang() {
+      applyLang(currentLang === "es" ? "en" : "es");
+    }
+
+    applyLang(currentLang);
+  </script>
+</body>
+</html>
