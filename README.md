@@ -1,8 +1,32 @@
-# Pac-Man — 5 Niveles / 5 Levels (macOS)
+<p align="center">
+  <img src="docs/images/icon.png" alt="Pac-Man 5 Niveles Icon" width="120" />
+</p>
 
-Juego nativo tipo **Pac-Man** de **5 niveles** para **macOS**, escrito en Swift + AppKit, bilingüe (**Español / English**) y sin dependencias externas.
+<h1 align="center">Pac-Man — 5 Niveles / 5 Levels (macOS)</h1>
 
-A native **5-level Pac-Man** arcade game for **macOS**, built with Swift + AppKit, bilingual (**Spanish / English**), with zero external dependencies.
+<p align="center">
+  Juego nativo tipo <strong>Pac-Man</strong> de <strong>5 niveles</strong> para <strong>macOS</strong>, escrito en Swift + AppKit, bilingüe (<strong>Español / English</strong>) y sin dependencias externas.<br/>
+  <em>A native <strong>5-level Pac-Man</strong> arcade game for <strong>macOS</strong>, built with Swift + AppKit, bilingual (<strong>Spanish / English</strong>), with zero external dependencies.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-5Niveles.dmg"><strong>⬇ Descargar / Download (.dmg)</strong></a> •
+  <a href="https://ormayjcapote.github.io/pacman-macos/"><strong>🌐 Página Web / Website</strong></a> •
+  <a href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&currency_code=USD"><strong>♥ Donar con PayPal / Donate</strong></a>
+</p>
+
+---
+
+## Pantallazos / Screenshots
+
+| Nivel 1 — Clásico / Classic | Nivel 3 — Laberinto / Labyrinth |
+| :---: | :---: |
+| ![Nivel 1 Clásico](docs/images/screenshot-level1.jpg) | ![Nivel 3 Laberinto](docs/images/screenshot-level3.jpg) |
+
+<p align="center">
+  <strong>Nivel 5 — La Ciudadela Final / The Final Citadel</strong><br/><br/>
+  <img src="docs/images/screenshot-level5.jpg" alt="Nivel 5 Ciudadela" width="720" />
+</p>
 
 ---
 
