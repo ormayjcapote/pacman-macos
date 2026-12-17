@@ -3,7 +3,7 @@ set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_PATH="$PROJECT_DIR/PacMan.app"
-DMG_PATH="$PROJECT_DIR/PacMan-5Niveles.dmg"
+DMG_PATH="$PROJECT_DIR/PacMan-10Niveles.dmg"
 STAGING_DIR="$PROJECT_DIR/dmg_staging"
 
 if [ ! -d "$APP_PATH" ]; then
@@ -18,7 +18,7 @@ cp -R "$APP_PATH" "$STAGING_DIR/"
 ln -s /Applications "$STAGING_DIR/Applications"
 
 hdiutil create \
-    -volname "Pac-Man 5 Niveles" \
+    -volname "Pac-Man 10 Niveles" \
     -srcfolder "$STAGING_DIR" \
     -ov \
     -format UDZO \

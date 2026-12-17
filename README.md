@@ -2,15 +2,15 @@
   <img src="docs/images/icon.png" alt="Pac-Man 5 Niveles Icon" width="120" />
 </p>
 
-<h1 align="center">Pac-Man — 5 Niveles / 5 Levels (macOS)</h1>
+<h1 align="center">Pac-Man — 10 Niveles / 10 Levels (macOS)</h1>
 
 <p align="center">
-  Juego nativo tipo <strong>Pac-Man</strong> de <strong>5 niveles</strong> para <strong>macOS</strong>, escrito en Swift + AppKit, bilingüe (<strong>Español / English</strong>) y sin dependencias externas.<br/>
-  <em>A native <strong>5-level Pac-Man</strong> arcade game for <strong>macOS</strong>, built with Swift + AppKit, bilingual (<strong>Spanish / English</strong>), with zero external dependencies.</em>
+  Juego nativo tipo <strong>Pac-Man</strong> de <strong>10 niveles</strong> para <strong>macOS</strong>, escrito en Swift + AppKit, bilingüe (<strong>Español / English</strong>) y sin dependencias externas.<br/>
+  <em>A native <strong>10-level Pac-Man</strong> arcade game for <strong>macOS</strong>, built with Swift + AppKit, bilingual (<strong>Spanish / English</strong>), with zero external dependencies.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-5Niveles.dmg"><strong>⬇ Descargar / Download (.dmg)</strong></a> •
+  <a href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-10Niveles.dmg"><strong>⬇ Descargar / Download (.dmg)</strong></a> •
   <a href="https://ormayjcapote.github.io/pacman-macos/"><strong>🌐 Página Web / Website</strong></a> •
   <a href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&currency_code=USD"><strong>♥ Donar con PayPal / Donate</strong></a>
 </p>
@@ -40,7 +40,7 @@ Download **`PacMan-5Niveles.dmg`** from [Releases](../../releases/latest), open 
 
 ## Características / Features
 
-- **5 niveles únicos / 5 unique levels:** Clásico (Classic), Corredores (Corridors), Laberinto (Labyrinth), Fortaleza (Fortress), Ciudadela (Citadel).
+- **10 niveles únicos / 10 unique levels:** Clásico (Classic), Corredores (Corridors), Laberinto (Labyrinth), Fortaleza (Fortress), Ciudadela (Citadel), Glaciar (Glacier), Neón Rosa (Neon Pink), Tóxico (Toxic), Volcán (Volcano), Infinito (Infinity).
 - **4 fantasmas con IA / 4 ghosts with AI:** Blinky, Pinky, Inky y Clyde (modos Scatter, Chase, Frightened y Eaten).
 - **Bilingüe / Bilingual:** Cambia entre Español e English con el botón en pantalla o `Cmd+L`.
 - **Controles / Controls:** Flechas o `WASD` para moverte, `Espacio` para pausar, `R` para reiniciar, `Cmd+Q` para salir.

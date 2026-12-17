@@ -34,7 +34,7 @@ enum L10n {
     static var isSpanish: Bool { current == .es }
 
     // Window & Menu
-    static var windowTitle: String { isSpanish ? "Pac-Man — 5 Niveles" : "Pac-Man — 5 Levels" }
+    static var windowTitle: String { isSpanish ? "Pac-Man — 10 Niveles" : "Pac-Man — 10 Levels" }
     static var menuLanguage: String { isSpanish ? "Cambiar a English" : "Switch to Español" }
     static var menuDonate: String { isSpanish ? "Donar vía PayPal (ormayjcapote@gmail.com)..." : "Donate via PayPal (ormayjcapote@gmail.com)..." }
     static var menuQuit: String { isSpanish ? "Salir de Pac-Man" : "Quit Pac-Man" }
@@ -50,7 +50,7 @@ enum L10n {
     }
 
     // Overlays
-    static var titleSubtitle: String { isSpanish ? "5 NIVELES ARCADE PARA macOS" : "5 ARCADE LEVELS FOR macOS" }
+    static var titleSubtitle: String { isSpanish ? "10 NIVELES ARCADE PARA macOS" : "10 ARCADE LEVELS FOR macOS" }
     static var titleBody: String {
         isSpanish
             ? "Come todos los puntos de cada laberinto.\nUsa los puntos grandes para cazar fantasmas.\n\nPresiona ESPACIO o cualquier flecha para jugar"
@@ -86,7 +86,7 @@ enum L10n {
     }
 
     static var victoryTitle: String { isSpanish ? "¡VICTORIA!" : "VICTORY!" }
-    static var victorySubtitle: String { isSpanish ? "¡Completaste los 5 niveles!" : "You cleared all 5 levels!" }
+    static var victorySubtitle: String { isSpanish ? "¡Completaste los 10 niveles!" : "You cleared all 10 levels!" }
     static func victoryBody(score: Int, highScore: Int) -> String {
         isSpanish
             ? "Puntuación final: \(score)\nRécord: \(highScore)\n\nPresiona ESPACIO o ENTER para jugar otra vez"

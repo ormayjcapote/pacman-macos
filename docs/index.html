@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pac-Man 5 Niveles — Juego Nativo para macOS</title>
-  <meta name="description" content="Descarga gratis Pac-Man 5 Niveles para macOS. Juego arcade nativo en Swift a 60 FPS, bilingüe (Español / English), con 5 laberintos únicos y 4 fantasmas con IA." />
+  <title>Pac-Man 10 Niveles — Juego Nativo para macOS</title>
+  <meta name="description" content="Descarga gratis Pac-Man 10 Niveles para macOS. Juego arcade nativo en Swift a 60 FPS, bilingüe (Español / English), con 10 laberintos únicos y 4 fantasmas con IA." />
   <link rel="icon" type="image/png" href="images/icon.png" />
   <style>
     :root {
@@ -337,11 +337,11 @@
     <div class="container nav">
       <div class="brand">
         <img src="images/icon.png" alt="Pac-Man Icon" />
-        <span>PAC-MAN 5 NIVELES</span>
+        <span>PAC-MAN 10 NIVELES</span>
       </div>
       <div class="nav-actions">
         <button id="langToggle" class="btn btn-outline btn-sm" onclick="toggleLang()">🌐 English</button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-5Niveles.dmg" data-i18n="navDownload">Descargar .dmg</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-10Niveles.dmg" data-i18n="navDownload">Descargar .dmg</a>
       </div>
     </div>
   </header>
@@ -352,16 +352,16 @@
       <div class="container">
         <img class="hero-icon" src="images/icon.png" alt="Pac-Man macOS App Icon" />
         <div><span class="badge" data-i18n="heroBadge">Nativo para macOS • Gratis • 60 FPS</span></div>
-        <h1 data-i18n="heroTitle">El clásico arcade, reinventado en 5 niveles para tu Mac</h1>
+        <h1 data-i18n="heroTitle">El clásico arcade, reinventado en 10 niveles para tu Mac</h1>
         <p data-i18n="heroDesc">
-          Recorre 5 laberintos neón únicos, esquiva a 4 fantasmas con inteligencia artificial clásica y caza combos épicos con las pastillas de poder. Sin dependencias, 100% nativo en Swift y bilingüe (Español / English).
+          Recorre 10 laberintos neón únicos, esquiva a 4 fantasmas con inteligencia artificial clásica y caza combos épicos con las pastillas de poder. Sin dependencias, 100% nativo en Swift y bilingüe (Español / English).
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-5Niveles.dmg" data-i18n="ctaDownload">⬇ Descargar para macOS (.dmg)</a>
+          <a class="btn btn-primary" href="https://github.com/ormayjcapote/pacman-macos/releases/latest/download/PacMan-10Niveles.dmg" data-i18n="ctaDownload">⬇ Descargar para macOS (.dmg)</a>
           <a class="btn btn-paypal" href="https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&currency_code=USD" target="_blank" rel="noopener" data-i18n="ctaDonate">♥ Donar con PayPal</a>
           <a class="btn btn-outline" href="https://github.com/ormayjcapote/pacman-macos" target="_blank" rel="noopener" data-i18n="ctaGithub">Ver en GitHub</a>
         </div>
-        <div class="meta-note" data-i18n="heroMeta">v1.0.0 • Instalador PacMan-5Niveles.dmg • Arrastra a Aplicaciones y juega</div>
+        <div class="meta-note" data-i18n="heroMeta">v1.1.0 • Instalador PacMan-10Niveles.dmg • Arrastra a Aplicaciones y juega</div>
       </div>
     </section>
 
@@ -399,7 +399,7 @@
     <!-- 5 LEVELS -->
     <section id="levels">
       <div class="container">
-        <h2 class="section-title" data-i18n="levelsTitle">5 Niveles con Identidad Propia</h2>
+        <h2 class="section-title" data-i18n="levelsTitle">10 Niveles con Identidad Propia</h2>
         <p class="section-sub" data-i18n="levelsSub">Cada nivel cambia el diseño del laberinto, la paleta de color, la fruta de bonificación y la velocidad de los fantasmas.</p>
         <div class="levels-grid">
           <div class="level-card" style="--accent: var(--blue);">
@@ -426,6 +426,31 @@
             <div class="level-num" data-i18n="lvl5Num">Nivel 5</div>
             <h3 data-i18n="lvl5Name">Ciudadela</h3>
             <p data-i18n="lvl5Desc">Desafío carmesí • Fruta: Melón (+1000 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: #24ccf5;">
+            <div class="level-num" data-i18n="lvl6Num">Nivel 6</div>
+            <h3 data-i18n="lvl6Name">Glaciar</h3>
+            <p data-i18n="lvl6Desc">Hielo cian • Bonus: Uvas (+1200 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: #f538ad;">
+            <div class="level-num" data-i18n="lvl7Num">Nivel 7</div>
+            <h3 data-i18n="lvl7Name">Neón Rosa</h3>
+            <p data-i18n="lvl7Desc">Magenta vibrante • Bonus: Campana (+1500 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: #85eb29;">
+            <div class="level-num" data-i18n="lvl8Num">Nivel 8</div>
+            <h3 data-i18n="lvl8Name">Tóxico</h3>
+            <p data-i18n="lvl8Desc">Lima eléctrico • Bonus: Llave (+2000 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: #fa5c1f;">
+            <div class="level-num" data-i18n="lvl9Num">Nivel 9</div>
+            <h3 data-i18n="lvl9Name">Volcán</h3>
+            <p data-i18n="lvl9Desc">Lava ardiente • Bonus: Rubí (+2500 pts)</p>
+          </div>
+          <div class="level-card" style="--accent: #ffcc29;">
+            <div class="level-num" data-i18n="lvl10Num">Nivel 10</div>
+            <h3 data-i18n="lvl10Name">Infinito</h3>
+            <p data-i18n="lvl10Desc">Oro real • Bonus: Corona (+5000 pts)</p>
           </div>
         </div>
       </div>
@@ -486,12 +511,12 @@
       es: {
         navDownload: "Descargar .dmg",
         heroBadge: "Nativo para macOS • Gratis • 60 FPS",
-        heroTitle: "El clásico arcade, reinventado en 5 niveles para tu Mac",
-        heroDesc: "Recorre 5 laberintos neón únicos, esquiva a 4 fantasmas con inteligencia artificial clásica y caza combos épicos con las pastillas de poder. Sin dependencias, 100% nativo en Swift y bilingüe (Español / English).",
+        heroTitle: "El clásico arcade, reinventado en 10 niveles para tu Mac",
+        heroDesc: "Recorre 10 laberintos neón únicos, esquiva a 4 fantasmas con inteligencia artificial clásica y caza combos épicos con las pastillas de poder. Sin dependencias, 100% nativo en Swift y bilingüe (Español / English).",
         ctaDownload: "⬇ Descargar para macOS (.dmg)",
         ctaDonate: "♥ Donar con PayPal",
         ctaGithub: "Ver en GitHub",
-        heroMeta: "v1.0.0 • Instalador PacMan-5Niveles.dmg • Arrastra a Aplicaciones y juega",
+        heroMeta: "v1.1.0 • Instalador PacMan-10Niveles.dmg • Arrastra a Aplicaciones y juega",
         shotsTitle: "Pantallazos del Juego",
         shotsSub: "Gráficos neón nítidos, animaciones fluidas a 60 FPS y dificultad progresiva en cada laberinto.",
         shot1Title: "Nivel 1 — Clásico Azul Neón",
@@ -500,13 +525,18 @@
         shot2Desc: "Activa las pastillas de poder y encadena combos de 200, 400, 800 y hasta 1600 puntos.",
         shot3Title: "Nivel 5 — La Ciudadela Final",
         shot3Desc: "Máxima velocidad, pasillos intensos y el desafío definitivo para alcanzar la victoria.",
-        levelsTitle: "5 Niveles con Identidad Propia",
+        levelsTitle: "10 Niveles con Identidad Propia",
         levelsSub: "Cada nivel cambia el diseño del laberinto, la paleta de color, la fruta de bonificación y la velocidad de los fantasmas.",
         lvl1Num: "Nivel 1", lvl1Name: "Clásico", lvl1Desc: "Laberinto azul neón • Fruta: Cereza (+100 pts)",
         lvl2Num: "Nivel 2", lvl2Name: "Corredores", lvl2Desc: "Pasillos esmeralda • Fruta: Fresa (+300 pts)",
         lvl3Num: "Nivel 3", lvl3Name: "Laberinto", lvl3Desc: "Neón púrpura • Fruta: Naranja (+500 pts)",
         lvl4Num: "Nivel 4", lvl4Name: "Fortaleza", lvl4Desc: "Muros ámbar • Fruta: Manzana (+700 pts)",
         lvl5Num: "Nivel 5", lvl5Name: "Ciudadela", lvl5Desc: "Desafío carmesí • Fruta: Melón (+1000 pts)",
+        lvl6Num: "Nivel 6", lvl6Name: "Glaciar", lvl6Desc: "Hielo cian • Bonus: Uvas (+1200 pts)",
+        lvl7Num: "Nivel 7", lvl7Name: "Neón Rosa", lvl7Desc: "Magenta vibrante • Bonus: Campana (+1500 pts)",
+        lvl8Num: "Nivel 8", lvl8Name: "Tóxico", lvl8Desc: "Lima eléctrico • Bonus: Llave (+2000 pts)",
+        lvl9Num: "Nivel 9", lvl9Name: "Volcán", lvl9Desc: "Lava ardiente • Bonus: Rubí (+2500 pts)",
+        lvl10Num: "Nivel 10", lvl10Name: "Infinito", lvl10Desc: "Oro real • Bonus: Corona (+5000 pts)",
         featTitle: "Diseñado para Mac",
         featSub: "Ligero, instantáneo y fiel al espíritu arcade original.",
         f1Title: "100% Nativo en Swift",
@@ -526,12 +556,12 @@
       en: {
         navDownload: "Download .dmg",
         heroBadge: "Native for macOS • Free • 60 FPS",
-        heroTitle: "The arcade classic, reimagined across 5 levels for your Mac",
-        heroDesc: "Navigate 5 unique neon mazes, outsmart 4 ghosts with classic AI personalities, and chain epic power-pellet combos. Zero dependencies, 100% native Swift, and bilingual (English / Spanish).",
+        heroTitle: "The arcade classic, reimagined across 10 levels for your Mac",
+        heroDesc: "Navigate 10 unique neon mazes, outsmart 4 ghosts with classic AI personalities, and chain epic power-pellet combos. Zero dependencies, 100% native Swift, and bilingual (English / Spanish).",
         ctaDownload: "⬇ Download for macOS (.dmg)",
         ctaDonate: "♥ Donate with PayPal",
         ctaGithub: "View on GitHub",
-        heroMeta: "v1.0.0 • PacMan-5Niveles.dmg installer • Drag to Applications and play",
+        heroMeta: "v1.1.0 • PacMan-10Niveles.dmg installer • Drag to Applications and play",
         shotsTitle: "Game Screenshots",
         shotsSub: "Crisp neon visuals, smooth 60 FPS gameplay, and escalating challenge in every maze.",
         shot1Title: "Level 1 — Classic Neon Blue",
@@ -540,13 +570,18 @@
         shot2Desc: "Grab power pellets and chain 200, 400, 800, and 1600-point ghost combos.",
         shot3Title: "Level 5 — The Final Citadel",
         shot3Desc: "Top speed, tight corridors, and the ultimate challenge to claim victory.",
-        levelsTitle: "5 Distinct Levels",
+        levelsTitle: "10 Distinct Levels",
         levelsSub: "Every level introduces a new maze layout, color palette, bonus fruit, and faster ghosts.",
         lvl1Num: "Level 1", lvl1Name: "Classic", lvl1Desc: "Neon blue maze • Fruit: Cherry (+100 pts)",
         lvl2Num: "Level 2", lvl2Name: "Corridors", lvl2Desc: "Emerald halls • Fruit: Strawberry (+300 pts)",
         lvl3Num: "Level 3", lvl3Name: "Labyrinth", lvl3Desc: "Neon purple • Fruit: Orange (+500 pts)",
         lvl4Num: "Level 4", lvl4Name: "Fortress", lvl4Desc: "Amber walls • Fruit: Apple (+700 pts)",
         lvl5Num: "Level 5", lvl5Name: "Citadel", lvl5Desc: "Crimson finale • Fruit: Melon (+1000 pts)",
+        lvl6Num: "Level 6", lvl6Name: "Glacier", lvl6Desc: "Ice cyan • Bonus: Grapes (+1200 pts)",
+        lvl7Num: "Level 7", lvl7Name: "Neon Pink", lvl7Desc: "Hot magenta • Bonus: Bell (+1500 pts)",
+        lvl8Num: "Level 8", lvl8Name: "Toxic", lvl8Desc: "Electric lime • Bonus: Key (+2000 pts)",
+        lvl9Num: "Level 9", lvl9Name: "Volcano", lvl9Desc: "Molten lava • Bonus: Ruby (+2500 pts)",
+        lvl10Num: "Level 10", lvl10Name: "Infinity", lvl10Desc: "Royal gold • Bonus: Crown (+5000 pts)",
         featTitle: "Built for Mac",
         featSub: "Lightweight, instant launch, and true to the arcade spirit.",
         f1Title: "100% Native Swift",
